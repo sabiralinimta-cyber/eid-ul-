@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak Greeting</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #0f2027;
+            --secondary-color: #203a43;
+            --accent-color: #2c5364;
+            --gold: #ffd700;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+            padding-bottom: 50px; /* Space for scrolling */
+        }
+
+        /* Floating particles background effect (CSS only) */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(var(--glass-border) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 95%; /* Slightly wider to fit ad on small screens */
+            max-width: 450px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px 15px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            animation: slideUp 0.8s ease-out;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* 1. GIF Image */
+        .eid-visual {
+            width: 100%;
+            max-height: 250px;
+            object-fit: contain;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3));
+        }
+
+        /* 2. Greeting Text */
+        .greeting-header {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, #ffd700, #fff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            animation: glowing 2s infinite alternate;
+        }
+
+        .greeting-sub {
+            font-size: 0.95rem;
+            color: #e0e0e0;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* 3. Input Field */
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border-radius: 30px;
+            border: 2px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        input::placeholder {
+            color: #aaa;
+        }
+
+        /* 4. Buttons */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-generate {
+            background: linear-gradient(45deg, #ffd700, #fdb931);
+            color: #0f2027;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-generate:active {
+            transform: scale(0.95);
+        }
+
+        /* 5. Result Display */
+        #result-area {
+            display: none; /* Hidden initially */
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px dashed var(--gold);
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #generated-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #fff;
+        }
+
+        /* 6. WhatsApp Button */
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            display: none; /* Hidden until generated */
+        }
+
+        .btn-whatsapp:hover {
+            background: #20bd5a;
+        }
+
+        /* ADVERTISEMENT CONTAINER STYLES */
+        .ad-container {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            overflow: hidden;
+            min-height: 60px; /* Prevent layout shift */
+            border-radius: 5px;
+            background: rgba(0,0,0,0.1); /* Subtle bg to show ad space */
+        }
+
+        /* Music Toggle Button */
+        .music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            color: var(--gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            transition: 0.3s;
+        }
+
+        .music-toggle.playing {
+            animation: spin 3s linear infinite;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes glowing {
+            from { text-shadow: 0 0 10px rgba(255, 215, 0, 0.2); }
+            to { text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 30px #ff00de; }
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 15px;
+            font-size: 0.7rem;
+            opacity: 0.6;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element -->
+    <audio id="bg-music" loop>
+        <source src="song.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Floating Music Control -->
+    <div class="music-toggle" id="music-btn" onclick="toggleMusic()">
+        <i class="fas fa-music"></i>
+    </div>
+
+    <div class="container">
+        <!-- 1. GIF Image -->
+        <!-- Ensure 'eid.gif' is in the folder, or it defaults to a Giphy link -->
+        <img src="eid.gif" alt="Eid Mubarak Animation" class="eid-visual" onerror="this.src='https://media.giphy.com/media/duNowzaVje6Di/giphy.gif'">
+
+        <!-- 2. Greeting -->
+        <h1 class="greeting-header">Eid Mubarak!</h1>
+        <p class="greeting-sub">✨ May this Eid bring joy, peace, and prosperity to you and your loved ones! ✨</p>
+
+        <!-- 3. Input -->
+        <div class="input-group">
+            <input type="text" id="username" placeholder="Enter your name here..." autocomplete="off">
+        </div>
+
+        <!-- 4. Generate Button -->
+        <button class="btn btn-generate" onclick="generateWish()">
+            <i class="fas fa-magic"></i> Generate Eid Wish
+        </button>
+
+        <!-- 5. Output Area -->
+        <div id="result-area">
+            <p id="generated-text"></p>
+        </div>
+
+        <!-- 6. WhatsApp Share -->
+        <button class="btn btn-whatsapp" id="share-btn" onclick="shareOnWhatsApp()">
+            <i class="fab fa-whatsapp"></i> Share on WhatsApp
+        </button>
+
+        <!-- =========== AD CODE START =========== -->
+        <div class="ad-container">
+            <script type="text/javascript">
+                atOptions = {
+                    'key' : '82b3c141cc17e23a96eb2f1add234e51',
+                    'format' : 'iframe',
+                    'height' : 50,
+                    'width' : 320,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/82b3c141cc17e23a96eb2f1add234e51/invoke.js"></script>
+        </div>
+        <!-- =========== AD CODE END =========== -->
+
+        <div class="footer">
+            Designed with ❤️ for Eid
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+        const nameInput = document.getElementById('username');
+        const resultArea = document.getElementById('result-area');
+        const generatedText = document.getElementById('generated-text');
+        const shareBtn = document.getElementById('share-btn');
+
+        // 6. Audio Logic (Autoplay attempt + Toggle)
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.classList.remove('playing');
+                musicBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            } else {
+                music.play().then(() => {
+                    musicBtn.classList.add('playing');
+                    musicBtn.innerHTML = '<i class="fas fa-compact-disc"></i>';
+                }).catch(e => console.log("Audio play failed:", e));
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Attempt autoplay on load
+        window.addEventListener('load', () => {
+            music.volume = 0.5; // Set volume to 50%
+            const playPromise = music.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    isPlaying = true;
+                    musicBtn.classList.add('playing');
+                    musicBtn.innerHTML = '<i class="fas fa-compact-disc"></i>';
+                }).catch(error => {
+                    // Auto-play was prevented
+                    console.log("Autoplay prevented. User interaction required.");
+                    musicBtn.innerHTML = '<i class="fas fa-play"></i>';
+                });
+            }
+        });
+
+        // Ensure music starts on first user interaction if blocked
+        document.body.addEventListener('click', () => {
+            if (!isPlaying) {
+                toggleMusic();
+            }
+        }, { once: true });
+
+
+        // 4. Generate Wish Function
+        function generateWish() {
+            const name = nameInput.value.trim();
+            
+            if (name === "") {
+                alert("Please enter your name first! 🌙");
+                return;
+            }
+
+            // Create the message
+            const message = `Eid Mubarak from ${name}! 🎉 Wishing you boundless happiness, divine blessings, and peace on this holy occasion! 🕌✨`;
+            
+            // Show result
+            generatedText.textContent = message;
+            resultArea.style.display = 'block';
+            
+            // Show WhatsApp button
+            shareBtn.style.display = 'flex';
+            
+            // Smooth scroll to bottom
+            shareBtn.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 5. WhatsApp Share Function
+        function shareOnWhatsApp() {
+            const name = nameInput.value.trim();
+            const message = `*Eid Mubarak from ${name}!* 🎉\n\nWishing you happiness and blessings! ✨\n\nCreate your own wish here:`;
+            const url = window.location.href;
+            
+            // Construct WhatsApp URL
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}%20${encodeURIComponent(url)}`;
+            
+            // Open in new window
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
